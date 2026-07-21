@@ -3,6 +3,7 @@ import 'notification_action.dart';
 import 'notification_attachment.dart';
 import 'notification_category.dart';
 import 'notification_details.dart';
+import 'send_message_intent.dart';
 
 extension DarwinNotificationActionMapper on DarwinNotificationAction {
   Map<String, Object> toMap() => <String, Object>{
@@ -71,6 +72,26 @@ extension DarwinNotificationAttachmentMapper on DarwinNotificationAttachment {
   };
 }
 
+extension DarwinPersonMapper on DarwinPerson {
+  Map<String, Object?> toMap() => <String, Object?>{
+        'name': name,
+        'isMe': isMe,
+        if (icon != null) 'icon': icon,
+      };
+}
+
+extension DarwinSendMessageIntentMapper on DarwinSendMessageIntent {
+  Map<String, Object?> toMap() => <String, Object?>{
+        'recipients': recipients
+            .map((a) => a.toMap()) // ignore: always_specify_types
+            .toList(),
+        'content': content,
+        if (conversationTitle != null) 'conversationTitle': conversationTitle,
+        if (icon != null) 'icon': icon,
+        'sender': sender.toMap(),
+      };
+}
+
 extension DarwinNotificationDetailsMapper on DarwinNotificationDetails {
   Map<String, Object?> toMap() => <String, Object?>{
     'presentAlert': presentAlert,
@@ -84,6 +105,7 @@ extension DarwinNotificationDetailsMapper on DarwinNotificationDetails {
     'threadIdentifier': threadIdentifier,
     'interruptionLevel': interruptionLevel?.index,
     'attachments': attachments?.map((a) => a.toMap()).toList(),
+    'sendMessageIntent': sendMessageIntent?.toMap(),
     'categoryIdentifier': categoryIdentifier,
     'criticalSoundVolume': criticalSoundVolume,
     'dismissIsolate': dismissIsolate?.index,

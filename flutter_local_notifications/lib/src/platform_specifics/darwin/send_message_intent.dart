@@ -19,11 +19,7 @@ class DarwinSendMessageIntent {
 }
 
 class DarwinPerson {
-  const DarwinPerson({
-    required this.name,
-    this.isMe = false,
-    this.icon,
-  });
+  const DarwinPerson({required this.name, this.isMe = false, this.icon});
 
   /// Whether or not this person represents a machine rather than a human.
   final bool isMe;

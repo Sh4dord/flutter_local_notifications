@@ -74,22 +74,22 @@ extension DarwinNotificationAttachmentMapper on DarwinNotificationAttachment {
 
 extension DarwinPersonMapper on DarwinPerson {
   Map<String, Object?> toMap() => <String, Object?>{
-        'name': name,
-        'isMe': isMe,
-        if (icon != null) 'icon': icon,
-      };
+    'name': name,
+    'isMe': isMe,
+    if (icon != null) 'icon': icon,
+  };
 }
 
 extension DarwinSendMessageIntentMapper on DarwinSendMessageIntent {
   Map<String, Object?> toMap() => <String, Object?>{
-        'recipients': recipients
-            .map((a) => a.toMap()) // ignore: always_specify_types
-            .toList(),
-        'content': content,
-        if (conversationTitle != null) 'conversationTitle': conversationTitle,
-        if (icon != null) 'icon': icon,
-        'sender': sender.toMap(),
-      };
+    'recipients': recipients
+        .map((a) => a.toMap()) // ignore: always_specify_types
+        .toList(),
+    'content': content,
+    if (conversationTitle != null) 'conversationTitle': conversationTitle,
+    if (icon != null) 'icon': icon,
+    'sender': sender.toMap(),
+  };
 }
 
 extension DarwinNotificationDetailsMapper on DarwinNotificationDetails {

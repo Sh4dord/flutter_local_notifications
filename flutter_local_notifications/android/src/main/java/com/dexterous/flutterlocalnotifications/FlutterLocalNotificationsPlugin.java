@@ -324,6 +324,13 @@ public class FlutterLocalNotificationsPlugin
                 BooleanUtils.getValue(notificationDetails.requestPromotedOngoing))
             .setShortCriticalText(notificationDetails.shortCriticalText);
 
+    // Kept on the notification so getActiveNotifications can return it.
+    if (notificationDetails.payload != null) {
+      Bundle payloadExtras = new Bundle();
+      payloadExtras.putString(PAYLOAD, notificationDetails.payload);
+      builder.addExtras(payloadExtras);
+    }
+
     if (notificationDetails.dismissIsolate != null) {
       Intent deleteIntent = new Intent(context, ActionBroadcastReceiver.class);
       deleteIntent.setAction(ActionBroadcastReceiver.ACTION_DISMISSED);
@@ -1809,6 +1816,7 @@ public class FlutterLocalNotificationsPlugin
         Notification notification = activeNotification.getNotification();
         Bundle b = notification.extras;
         String payload = b.getString(PAYLOAD);
+        activeNotificationPayload.put("payload", payload);
         if (VERSION.SDK_INT >= VERSION_CODES.O) {
           activeNotificationPayload.put("channelId", notification.getChannelId());
         }

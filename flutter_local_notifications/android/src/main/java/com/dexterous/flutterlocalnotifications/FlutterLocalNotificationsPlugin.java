@@ -1200,7 +1200,7 @@ public class FlutterLocalNotificationsPlugin
     if (data == null || iconSource == null) {
       return null;
     }
-    return getIconFromSource(context, data, iconSource);
+    return getIconFromSource(context, data, iconSource, null);
   }
 
   private static void setProgress(

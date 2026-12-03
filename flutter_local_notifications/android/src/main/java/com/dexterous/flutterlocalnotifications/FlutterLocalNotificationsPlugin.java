@@ -946,7 +946,7 @@ public class FlutterLocalNotificationsPlugin
           BitmapFactory.decodeResource(
               context.getResources(), getDrawableResourceId(context, (String) data));
     } else if (bitmapSource == BitmapSource.FilePath) {
-      bitmap = BitmapFactory.decodeFile((String) data);
+      bitmap = BitmapUtils.decodeFile((String) data);
     } else if (bitmapSource == BitmapSource.ByteArray) {
       byte[] byteArray = castObjectToByteArray(data);
       bitmap = BitmapFactory.decodeByteArray(byteArray, 0, byteArray.length);
@@ -963,7 +963,7 @@ public class FlutterLocalNotificationsPlugin
             IconCompat.createWithResource(context, getDrawableResourceId(context, (String) data));
         break;
       case BitmapFilePath:
-        icon = IconCompat.createWithBitmap(BitmapUtils.createShapedBitmap(BitmapFactory.decodeFile((String) data), imageShape));
+        icon = IconCompat.createWithBitmap(BitmapUtils.createShapedBitmap(BitmapUtils.decodeFile((String) data), imageShape));
         break;
       case ContentUri:
         icon = IconCompat.createWithContentUri((String) data);
@@ -2351,12 +2351,15 @@ public class FlutterLocalNotificationsPlugin
       HashMap<String, Object> stylePayload = new HashMap<>();
       stylePayload.put("groupConversation", messagingStyle.isGroupConversation());
       stylePayload.put("person", describePerson(messagingStyle.getUser()));
-      stylePayload.put("conversationTitle", messagingStyle.getConversationTitle());
+      CharSequence conversationTitle = messagingStyle.getConversationTitle();
+      stylePayload.put(
+          "conversationTitle", conversationTitle == null ? null : conversationTitle.toString());
 
       List<Map<String, Object>> messagesPayload = new ArrayList<>();
       for (NotificationCompat.MessagingStyle.Message msg : messagingStyle.getMessages()) {
         Map<String, Object> msgPayload = new HashMap<>();
-        msgPayload.put("text", msg.getText());
+        // Html formatted texts are Spanned, which the codec cannot send.
+        msgPayload.put("text", msg.getText() == null ? null : msg.getText().toString());
         msgPayload.put("timestamp", msg.getTimestamp());
         msgPayload.put("person", describePerson(msg.getPerson()));
         if (msg.getDataUri() != null) {

@@ -447,7 +447,10 @@ public class FlutterLocalNotificationsPlugin
     setSmallIcon(context, notificationDetails, builder);
     builder.setLargeIcon(
         getBitmapFromSource(
-            context, notificationDetails.largeIcon, notificationDetails.largeIconBitmapSource, notificationDetails.largeIconBitmapShape));
+            context,
+            notificationDetails.largeIcon,
+            notificationDetails.largeIconBitmapSource,
+            notificationDetails.largeIconBitmapShape));
     if (notificationDetails.color != null) {
       builder.setColor(notificationDetails.color.intValue());
     }
@@ -948,7 +951,8 @@ public class FlutterLocalNotificationsPlugin
     return bitmap;
   }
 
-  private static IconCompat getIconFromSource(Context context, Object data, IconSource iconSource, ImageShape imageShape) {
+  private static IconCompat getIconFromSource(
+      Context context, Object data, IconSource iconSource, ImageShape imageShape) {
     IconCompat icon = null;
     switch (iconSource) {
       case DrawableResource:
@@ -956,7 +960,10 @@ public class FlutterLocalNotificationsPlugin
             IconCompat.createWithResource(context, getDrawableResourceId(context, (String) data));
         break;
       case BitmapFilePath:
-        icon = IconCompat.createWithBitmap(BitmapUtils.createShapedBitmap(BitmapFactory.decodeFile((String) data), imageShape));
+        icon =
+            IconCompat.createWithBitmap(
+                BitmapUtils.createShapedBitmap(
+                    BitmapFactory.decodeFile((String) data), imageShape));
         break;
       case ContentUri:
         icon = IconCompat.createWithContentUri((String) data);
@@ -1243,14 +1250,16 @@ public class FlutterLocalNotificationsPlugin
             getBitmapFromSource(
                 context,
                 bigPictureStyleInformation.largeIcon,
-                bigPictureStyleInformation.largeIconBitmapSource, null));
+                bigPictureStyleInformation.largeIconBitmapSource,
+                null));
       }
     }
     bigPictureStyle.bigPicture(
         getBitmapFromSource(
             context,
             bigPictureStyleInformation.bigPicture,
-            bigPictureStyleInformation.bigPictureBitmapSource, null));
+            bigPictureStyleInformation.bigPictureBitmapSource,
+            null));
     if (VERSION.SDK_INT >= VERSION_CODES.S
         && Boolean.TRUE.equals(bigPictureStyleInformation.showBigPictureWhenCollapsed)) {
       bigPictureStyle.showBigPictureWhenCollapsed(true);
@@ -1304,12 +1313,15 @@ public class FlutterLocalNotificationsPlugin
         BooleanUtils.getValue(messagingStyleInformation.groupConversation));
     if (messagingStyleInformation.conversationTitle != null) {
       messagingStyle.setConversationTitle(
-              messagingStyleInformation.htmlFormatTitle ? fromHtml(messagingStyleInformation.conversationTitle) : messagingStyleInformation.conversationTitle);
+          messagingStyleInformation.htmlFormatTitle
+              ? fromHtml(messagingStyleInformation.conversationTitle)
+              : messagingStyleInformation.conversationTitle);
     }
     if (messagingStyleInformation.messages != null
         && !messagingStyleInformation.messages.isEmpty()) {
       for (MessageDetails messageDetails : messagingStyleInformation.messages) {
-        NotificationCompat.MessagingStyle.Message message = createMessage(context, messageDetails, messagingStyleInformation.htmlFormatBody);
+        NotificationCompat.MessagingStyle.Message message =
+            createMessage(context, messageDetails, messagingStyleInformation.htmlFormatBody);
         messagingStyle.addMessage(message);
       }
     }
@@ -1320,7 +1332,7 @@ public class FlutterLocalNotificationsPlugin
       Context context, MessageDetails messageDetails, Boolean htmlFormat) {
     NotificationCompat.MessagingStyle.Message message =
         new NotificationCompat.MessagingStyle.Message(
-                htmlFormat ? fromHtml(messageDetails.text) : messageDetails.text,
+            htmlFormat ? fromHtml(messageDetails.text) : messageDetails.text,
             messageDetails.timestamp,
             buildPerson(context, messageDetails.person));
     if (messageDetails.dataUri != null && messageDetails.dataMimeType != null) {
@@ -1338,7 +1350,11 @@ public class FlutterLocalNotificationsPlugin
     personBuilder.setBot(BooleanUtils.getValue(personDetails.bot));
     if (personDetails.icon != null && personDetails.iconBitmapSource != null) {
       personBuilder.setIcon(
-          getIconFromSource(context, personDetails.icon, personDetails.iconBitmapSource, personDetails.iconBitmapShape));
+          getIconFromSource(
+              context,
+              personDetails.icon,
+              personDetails.iconBitmapSource,
+              personDetails.iconBitmapShape));
     }
     personBuilder.setImportant(BooleanUtils.getValue(personDetails.important));
     if (personDetails.key != null) {

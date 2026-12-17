@@ -360,22 +360,22 @@ public class NotificationDetails implements Serializable {
     }
   }
 
-    private static void readLargeIconInformation(
-            NotificationDetails notificationDetails, Map<String, Object> platformChannelSpecifics) {
-        notificationDetails.largeIcon = platformChannelSpecifics.get(LARGE_ICON);
-        if (platformChannelSpecifics.containsKey(LARGE_ICON_BITMAP_SOURCE)) {
-            Integer argumentValue = (Integer) platformChannelSpecifics.get(LARGE_ICON_BITMAP_SOURCE);
-            if (argumentValue != null) {
-                notificationDetails.largeIconBitmapSource = BitmapSource.values()[argumentValue];
-            }
-        }
-        if (platformChannelSpecifics.containsKey(LARGE_ICON_BITMAP_SHAPE)) {
-            Integer argumentValue = (Integer) platformChannelSpecifics.get(LARGE_ICON_BITMAP_SHAPE);
-            if (argumentValue != null) {
-                notificationDetails.largeIconBitmapShape = ImageShape.values()[argumentValue];
-            }
-        }
+  private static void readLargeIconInformation(
+      NotificationDetails notificationDetails, Map<String, Object> platformChannelSpecifics) {
+    notificationDetails.largeIcon = platformChannelSpecifics.get(LARGE_ICON);
+    if (platformChannelSpecifics.containsKey(LARGE_ICON_BITMAP_SOURCE)) {
+      Integer argumentValue = (Integer) platformChannelSpecifics.get(LARGE_ICON_BITMAP_SOURCE);
+      if (argumentValue != null) {
+        notificationDetails.largeIconBitmapSource = BitmapSource.values()[argumentValue];
+      }
     }
+    if (platformChannelSpecifics.containsKey(LARGE_ICON_BITMAP_SHAPE)) {
+      Integer argumentValue = (Integer) platformChannelSpecifics.get(LARGE_ICON_BITMAP_SHAPE);
+      if (argumentValue != null) {
+        notificationDetails.largeIconBitmapShape = ImageShape.values()[argumentValue];
+      }
+    }
+  }
 
   private static void readGroupingInformation(
       NotificationDetails notificationDetails, Map<String, Object> platformChannelSpecifics) {
@@ -560,22 +560,22 @@ public class NotificationDetails implements Serializable {
             defaultStyleInformation.htmlFormatBody);
   }
 
-    private static PersonDetails readPersonDetails(Map<String, Object> person) {
-        if (person == null) {
-            return null;
-        }
-        Boolean bot = (Boolean) person.get(BOT);
-        Object icon = person.get(ICON);
-        Integer iconSourceIndex = (Integer) person.get(ICON_SOURCE);
-        Integer iconShapeIndex = (Integer) person.get(IMAGE_SHAPE);
-        IconSource iconSource = iconSourceIndex == null ? null : IconSource.values()[iconSourceIndex];
-        ImageShape imageShape = iconShapeIndex == null ? null : ImageShape.values()[iconShapeIndex];
-        Boolean important = (Boolean) person.get(IMPORTANT);
-        String key = (String) person.get(KEY);
-        String name = (String) person.get(NAME);
-        String uri = (String) person.get(URI);
-        return new PersonDetails(bot, icon, iconSource, imageShape, important, key, name, uri);
+  private static PersonDetails readPersonDetails(Map<String, Object> person) {
+    if (person == null) {
+      return null;
     }
+    Boolean bot = (Boolean) person.get(BOT);
+    Object icon = person.get(ICON);
+    Integer iconSourceIndex = (Integer) person.get(ICON_SOURCE);
+    Integer iconShapeIndex = (Integer) person.get(IMAGE_SHAPE);
+    IconSource iconSource = iconSourceIndex == null ? null : IconSource.values()[iconSourceIndex];
+    ImageShape imageShape = iconShapeIndex == null ? null : ImageShape.values()[iconShapeIndex];
+    Boolean important = (Boolean) person.get(IMPORTANT);
+    String key = (String) person.get(KEY);
+    String name = (String) person.get(NAME);
+    String uri = (String) person.get(URI);
+    return new PersonDetails(bot, icon, iconSource, imageShape, important, key, name, uri);
+  }
 
   @SuppressWarnings("unchecked")
   private static ArrayList<MessageDetails> readMessages(ArrayList<Map<String, Object>> messages) {
